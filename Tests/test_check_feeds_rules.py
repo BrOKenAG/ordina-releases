@@ -92,5 +92,42 @@ class FeedRuleTests(unittest.TestCase):
                                                  descriptor['downloadPrefix']))
 
 
+class LegacyDeclarationTests(unittest.TestCase):
+    def test_only_declared_legacy_plugins_get_legacy_check(self):
+        declared = {'minutes', 'multicam'}
+        self.assertTrue(cf.needs_legacy_check('minutes', declared))
+        self.assertTrue(cf.needs_legacy_check('multicam', declared))
+        self.assertFalse(cf.needs_legacy_check('sublite', declared))
+        self.assertFalse(cf.needs_legacy_check('import-yueliu', declared))
+
+    def test_undecidable_declaration_fails_closed(self):
+        # An unsigned/unreadable compatibility feed must not silently skip
+        # every legacy check.
+        self.assertTrue(cf.needs_legacy_check('minutes', None))
+        self.assertTrue(cf.needs_legacy_check('sublite', None))
+
+    def test_published_v2_only_plugins_have_no_legacy_entry(self):
+        import build_feeds as bf
+        plugins = bf.load_source()
+        _, legacy, _ = bf.documents(plugins)
+        for name in ('sublite', 'import-yueliu'):
+            if name in plugins:
+                self.assertNotIn(name, legacy['plugins'])
+
+
+class FailureClassificationTests(unittest.TestCase):
+    def test_transient_network_failures_are_retryable(self):
+        for detail in ('HTTP 000', 'HTTP 429', 'HTTP 503',
+                       'HTTP 404', '连接失败', 'timed out'):
+            with self.subTest(detail=detail):
+                self.assertEqual(cf.failure_kind(detail), 'transient')
+
+    def test_permanent_failures_are_not_retryable(self):
+        for detail in ('签名无效', 'SHA-256 不匹配', '大小不匹配',
+                       'registry 中未登记', 'format 应为 1'):
+            with self.subTest(detail=detail):
+                self.assertEqual(cf.failure_kind(detail), 'permanent')
+
+
 if __name__ == '__main__':
     unittest.main()

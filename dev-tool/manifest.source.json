@@ -46,6 +46,17 @@
       "tag": "dev-tool-v1.9.2",
       "url": "https://github.com/BrOKenAG/ordina-releases/releases/download/dev-tool-v1.9.2/ordina-publisher-1.9.2.pyz",
       "notes": ""
+    },
+    {
+      "version": "1.9.3",
+      "protocol": 1,
+      "minClientVersion": "1.10.0",
+      "asset": "ordina-publisher-1.9.3.pyz",
+      "sha256": "44c7aca41e83207d7b0d8b9541ac77e9006235c9ce3d0d940b7c9f6e017d65e6",
+      "size": 76154,
+      "tag": "dev-tool-v1.9.3",
+      "url": "https://github.com/BrOKenAG/ordina-releases/releases/download/dev-tool-v1.9.3/ordina-publisher-1.9.3.pyz",
+      "notes": "修复 v2-only 插件 legacy 清单误报；postflight 区分永久/临时错误；记录阶段耗时"
     }
   ]
 }

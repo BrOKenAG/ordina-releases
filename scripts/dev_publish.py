@@ -45,7 +45,7 @@ import publish_plugin
 from release_transaction import LocalGateway, ReleaseError
 
 TOOL = 'ordina-publisher'
-TOOL_VERSION = '1.9.0'
+TOOL_VERSION = '1.9.3'
 PROTOCOL = 1
 MIN_CLIENT = '1.10.0'
 MAX_NOTES = 2000
@@ -955,13 +955,17 @@ def command_publish(options):
             event('stage', stage=name, state=state_name,
                   index=STAGES.index(name) + 1, total=len(STAGES))
 
+        def on_timing(name, seconds):
+            event('timing', stage=name, seconds=seconds)
+
         log(f'{prepared.plan.label} → {slug}')
         try:
             if options.backend == 'production':
                 production_authorize(options, slug)
             result = durable_release.execute(prepared.plan, gateway, backend,
                                             staged, tmp, options.timeout,
-                                            on_stage=on_stage)
+                                            on_stage=on_stage,
+                                            on_timing=on_timing)
         except ReleaseError as error:
             raise Failure('publish.failed', str(error), stage=error.stage,
                           journal=staged.journal,
@@ -978,6 +982,7 @@ def command_publish(options):
     ok({'journal': str(staged.journal), 'plugin': prepared.name,
         'version': prepared.version, 'repository': slug,
         'tag': prepared.plan.tag, 'stages': result['stages'],
+        'timings': result.get('timings', {}),
         'asset': result['asset'], 'meta': meta,
         'records': str(records_path(journal_dir, options.records))})
 

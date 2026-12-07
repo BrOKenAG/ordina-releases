@@ -20,6 +20,7 @@ import hashlib
 import json
 import os
 import subprocess
+import time
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Optional
@@ -126,6 +127,25 @@ def wait_for_registry(fetch, validate, expected, sleep, attempts=6):
     raise ValueError('线上 registry 或完整清单检查未通过；appcast 未发布。')
 
 
+def classify_check_result(returncode, stdout):
+    """Classify ``check_feeds --json`` output as pass/permanent/transient."""
+    if returncode == 0:
+        return 'pass', []
+    try:
+        report = json.loads(stdout)
+    except (ValueError, TypeError):
+        return 'transient', ['体检输出无法解析']
+    if not isinstance(report, dict):
+        return 'transient', ['体检输出格式异常']
+    permanent = [str(item) for item in report.get('permanent', [])]
+    if permanent:
+        return 'permanent', permanent
+    transient = [str(item) for item in report.get('transient', [])]
+    if transient:
+        return 'transient', transient
+    return 'permanent', ['体检失败且无可重试错误']
+
+
 def ensure_asset(plan, gateway, tmp):
     """Create the Release, or reuse an identical one on an idempotent retry."""
     if gateway.release_exists(plan.repository, plan.tag):
@@ -153,19 +173,29 @@ def verify_asset(plan, gateway, tmp, timeout):
     return check_asset(code, data, plan.asset, signature_ok)
 
 
-def execute(plan, gateway, tmp, timeout=300, on_stage=None):
+def execute(plan, gateway, tmp, timeout=300, on_stage=None, on_timing=None):
     """Run the fixed stage order. Never proceeds past a failed stage."""
     completed = []
+    timings = {}
 
     def step(name, operation):
+        started = time.perf_counter()
         if on_stage is not None:
             on_stage(name, 'running')
         try:
             result = operation()
         except Exception as error:
+            elapsed = round(time.perf_counter() - started, 3)
+            timings[name] = elapsed
+            if on_timing is not None:
+                on_timing(name, elapsed)
             if on_stage is not None:
                 on_stage(name, 'failed')
             raise ReleaseError(name, str(error), completed) from error
+        elapsed = round(time.perf_counter() - started, 3)
+        timings[name] = elapsed
+        if on_timing is not None:
+            on_timing(name, elapsed)
         completed.append(name)
         if on_stage is not None:
             on_stage(name, 'ok')
@@ -191,7 +221,8 @@ def execute(plan, gateway, tmp, timeout=300, on_stage=None):
         # Appcast is an explicit separate invocation, gated by a real-client
         # validation report. Preparing a release can never notify clients.
         if not getattr(plan, 'publish_appcast', False):
-            return {'stages': completed, 'asset': asset_state, 'awaiting_client_validation': True}
+            return {'stages': completed, 'asset': asset_state,
+                    'timings': dict(timings), 'awaiting_client_validation': True}
         step('client_validation', lambda: gateway.verify_client_validation(plan))
         step('feeds', lambda: gateway.write_feeds(appcast))
         step('push', lambda: gateway.push(replace(plan, commit_paths=['appcast.xml'])))
@@ -199,7 +230,7 @@ def execute(plan, gateway, tmp, timeout=300, on_stage=None):
         step('feeds', lambda: gateway.write_feeds(plan.feeds))
         step('push', lambda: gateway.push(plan))
     step('postflight', lambda: gateway.postflight(plan))
-    return {'stages': completed, 'asset': asset_state}
+    return {'stages': completed, 'asset': asset_state, 'timings': dict(timings)}
 
 
 def describe_failure(error):
@@ -411,15 +442,23 @@ class LocalGateway(Gateway):
             raise ValueError('验证记录未确认当前安装包；appcast 未发布。')
 
     def postflight(self, plan):
-        # GitHub Pages is eventually consistent. Retry only the whole check so
-        # a feed push that has not propagated yet does not abort a good release.
-        import time
-        for attempt in range(6):
-            result = subprocess.run(['python3', 'scripts/check_feeds.py', '--remote'],
-                                    cwd=ROOT)
-            if result.returncode == 0:
+        # GitHub Pages is eventually consistent: retry only transient network
+        # failures. Permanent signature/format/hash errors will never heal on
+        # retry, so abort immediately instead of stalling a bad release.
+        delays = (20, 20, 30, 30, 60)
+        for attempt in range(len(delays) + 1):
+            result = subprocess.run(
+                ['python3', 'scripts/check_feeds.py', '--remote', '--json'],
+                cwd=ROOT, capture_output=True, text=True)
+            kind, details = classify_check_result(result.returncode, result.stdout)
+            if kind == 'pass':
                 return
-            if attempt < 5:
-                print(f'postflight 第 {attempt + 1} 次未通过，等待 Pages 生效后重试…')
-                time.sleep(20)
-        raise ValueError('发布后体检未通过；运行 python3 scripts/check_feeds.py --remote 查看细节')
+            if kind == 'permanent':
+                raise ValueError('发布后体检发现永久性错误，停止重试：'
+                                 + '；'.join(details[:3]))
+            if attempt < len(delays):
+                print(f'postflight 第 {attempt + 1} 次遇到临时错误，'
+                      f'等待 Pages 生效后重试…', flush=True)
+                time.sleep(delays[attempt])
+        raise ValueError('发布后体检未通过（临时错误重试已耗尽）；'
+                         '运行 python3 scripts/check_feeds.py --remote 查看细节')

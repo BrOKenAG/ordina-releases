@@ -3,9 +3,9 @@
   "passed": true,
   "clientVersion": "1.10.0",
   "compiledOnce": true,
-  "harnessSha256": "0bc50c5a6888bd8089565ef6a1ca39c79cf72ec7d22b241523be8e1e8c22e52e",
+  "harnessSha256": "2effa2ece7ca2eb30268d89507f79f83517f1b78189513ac2d7316af982408a6",
   "productionToolVersion": null,
-  "candidateToolVersion": "1.9.2",
+  "candidateToolVersion": "1.9.3",
   "labToolVersions": [
     "1.0.0",
     "1.1.0"
@@ -76,7 +76,7 @@
       "uninstalled": true
     },
     "preview": {
-      "fingerprint": "38735435a9ff",
+      "fingerprint": "5e7c46ddd295",
       "checks": 6
     },
     "preview_stale": {
@@ -164,5 +164,5 @@
       "journals": 10
     }
   },
-  "timestamp": "2026-11-28T07:28:50Z"
+  "timestamp": "2026-12-07T16:56:24Z"
 }

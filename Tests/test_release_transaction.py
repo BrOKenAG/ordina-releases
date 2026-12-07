@@ -262,6 +262,35 @@ class RegistryPropagationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rt.wait_for_registry(fetch, lambda: False, b'new', lambda: None, attempts=3)
 
+class PostflightClassificationTests(unittest.TestCase):
+    def test_pass_is_not_retried(self):
+        self.assertEqual(rt.classify_check_result(0, ''), ('pass', []))
+
+    def test_permanent_error_aborts_immediately(self):
+        kind, details = rt.classify_check_result(
+            1, '{"permanent":["签名无效"],"transient":["HTTP 503"]}')
+        self.assertEqual(kind, 'permanent')
+        self.assertEqual(details, ['签名无效'])
+
+    def test_only_transient_error_is_retryable(self):
+        kind, details = rt.classify_check_result(
+            1, '{"permanent":[],"transient":["HTTP 503"]}')
+        self.assertEqual(kind, 'transient')
+        self.assertEqual(details, ['HTTP 503'])
+
+    def test_unparsable_output_is_treated_as_transient(self):
+        self.assertEqual(rt.classify_check_result(1, '工具崩溃')[0], 'transient')
+
+    def test_stage_timings_are_recorded(self):
+        plan = make_plan()
+        plan.feeds = []
+        gateway = RecordingGateway()
+        with tempfile.TemporaryDirectory() as tmp:
+            result = rt.execute(plan, gateway, Path(tmp))
+        self.assertEqual(set(result['timings']), set(result['stages']))
+        self.assertTrue(all(value >= 0 for value in result['timings'].values()))
+
+
 class FeedTransitionTests(unittest.TestCase):
     @staticmethod
     def doc(version, digest='a'):

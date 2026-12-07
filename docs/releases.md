@@ -162,6 +162,7 @@ python3 scripts/check_feeds.py --preflight \
 - `verify_lab_release.py --execute` 在两个**私有测试仓库**真实演练多文件跨仓库事务、远端提交后断线续发、并发提交拒绝、安全回滚，以及本地 HTTP 服务模拟的 Pages 延迟恢复。通过后写入 `docs/validation/lab-release.json`；正式发布入口会拒绝没有这份报告的执行。脚本只访问 `ordina-release-lab-*` 仓库，不修改正式仓库。
 - `build_feeds.py --check` 确认所有现有签名清单都能由唯一源 `plugins/registry.source.json` 逐字节派生，防止有人手工改过清单。
 - `check_feeds.py --preflight` 验签本地清单、检查 registry 结构，并用**与客户端完全相同的规则**校验每个下载地址（github.com HTTPS、registry 下发的前缀、扩展名、版本与哈希格式）。预演模式不下载资产，因为此时资产尚未上传。
+- Web UI Kit（随 App 或插件分发 Web 界面时）：`python3 WebUIKit/build.py --verify` 通过，消费方 `consumer.lock.json` 的 `version` 与 `manifestSha256` 等于目标封存版本；只分发 Manifest `icons.files` 列出的 Nucleo Glass 正式功能图标（对外分发授权已确认，记录见 `THIRD_PARTY_NOTICES.md`），`WebDesignLab/Resources/Glass` 样本库与 `glass-catalog.js` 不得进入任何发行物。当前正式分发基线为 `1.0.0-rc.12`（标签 `ui-kit-v1.0.0-rc.12`）。
 
 ## 发布后体检
 
@@ -271,7 +272,7 @@ python3 scripts/check_feeds.py --remote
 
 ```bash
 # ===== 通道 1：开发者发布工具（先上线，不影响任何现网客户端） =====
-python3 scripts/build_dev_tool.py --version 1.8.0 --sign
+python3 scripts/build_dev_tool.py --version 1.9.3 --sign
 python3 scripts/build_dev_tool.py --check
 python3 scripts/check_dev_tool_versions.py
 

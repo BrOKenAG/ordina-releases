@@ -119,6 +119,36 @@ def check_envelope(label, raw, tool, tmp, index):
         return [(f'{label} 格式', 'FAIL', str(error))], None
 
 
+def signed_document(raw, tool, tmp, index):
+    """Return the verified envelope payload, or None when signature/format fails."""
+    payload = tmp / f'{index}-payload.json'
+    try:
+        obj = json.loads(raw)
+        payload.write_bytes(base64.b64decode(obj['payload'], validate=True))
+        if verify(tool, payload, obj.get('signature', '')) is not True:
+            return None
+        return json.loads(payload.read_bytes())
+    except (ValueError, KeyError, TypeError, json.JSONDecodeError):
+        return None
+
+
+TRANSIENT_MARKERS = (
+    'HTTP 000', 'HTTP 404', 'HTTP 429', 'HTTP 500', 'HTTP 502',
+    'HTTP 503', 'HTTP 504', '连接失败', '超时', 'timed out',
+)
+
+
+def failure_kind(detail):
+    """Classify a FAIL detail as retryable network noise or a permanent error."""
+    text = str(detail)
+    return 'transient' if any(marker in text for marker in TRANSIENT_MARKERS) else 'permanent'
+
+
+def needs_legacy_check(name, legacy_declared):
+    """v2-only plugins have no per-plugin manifest.json; only legacy ones do."""
+    return legacy_declared is None or name in legacy_declared
+
+
 def check_registry(label, raw, tool, tmp, index):
     rows, document = check_envelope(label, raw, tool, tmp, index)
     if document is None:
@@ -244,6 +274,8 @@ def main():
     parser.add_argument('--timeout', type=int, default=300)
     parser.add_argument('--repo-path', action='append', default=[], metavar='NAME=PATH',
                         help='本地插件克隆路径，preflight 时一并检查')
+    parser.add_argument('--json', action='store_true',
+                        help='输出结构化结果（含永久性/临时错误分类）')
     args = parser.parse_args()
     download_assets = not args.preflight
     tool = sign_tool()
@@ -265,7 +297,8 @@ def main():
                 if code != '200':
                     sys.exit(f'无法获取 {url}（HTTP {code}）')
                 files[label] = dest.read_bytes()
-            print(f'来源：{PAGES}（线上）\n')
+            if not args.json:
+                print(f'来源：{PAGES}（线上）\n')
         else:
             paths = {
                 'appcast': ROOT / 'appcast.xml',
@@ -276,7 +309,8 @@ def main():
                 if not path.is_file():
                     sys.exit(f'缺少 {path}；先运行 python3 scripts/build_feeds.py --local')
             files = {label: path.read_bytes() for label, path in paths.items()}
-            print('来源：本地清单' + ('（预演，不下载资产）\n' if args.preflight else '\n'))
+            if not args.json:
+                print('来源：本地清单' + ('（预演，不下载资产）\n' if args.preflight else '\n'))
 
         appcast_path = tmp / 'appcast.xml'
         appcast_path.write_bytes(files['appcast'])
@@ -286,6 +320,13 @@ def main():
         rows += registry_rows
         rows += check_plugins('兼容清单', files['兼容清单'], descriptors, tool, tmp,
                               args.timeout, download_assets)
+        # The signed compatibility feed declares exactly which plugins have a
+        # legacy manifest. v2-only plugins never published one, so a 404 there
+        # is expected and must not fail the check.
+        compat = signed_document(files['兼容清单'], tool, tmp, 'compat-decl')
+        legacy_declared = (set(compat.get('plugins', {}))
+                           if compat and isinstance(compat.get('plugins'), dict)
+                           else None)
 
         for name, descriptor in sorted(descriptors.items()):
             if args.remote:
@@ -311,7 +352,8 @@ def main():
             rows += check_plugins(name, raw, descriptors, tool, tmp, args.timeout, download_assets)
             # 1.9.5 reads the original per-plugin manifest path and uses the
             # old main-repository allowlist; it does not consume registry v2.
-            if args.remote:
+            # Skip plugins that never declared a legacy manifest.
+            if args.remote and needs_legacy_check(name, legacy_declared):
                 old_url = descriptor['feed'].rsplit('/', 1)[0] + '/manifest.json'
                 old_path = tmp / f'{name}-legacy-manifest.json'
                 code = curl(old_url + f'?t={stamp}', old_path, args.timeout)
@@ -322,13 +364,27 @@ def main():
                                           args.timeout, download_assets, legacy=True)
 
 
+    failed = [(label, detail) for label, state, detail in rows if state == 'FAIL']
+    permanent = [detail for _, detail in failed if failure_kind(detail) == 'permanent']
+    transient = [detail for _, detail in failed if failure_kind(detail) == 'transient']
+    if args.json:
+        print(json.dumps({
+            'pass': not failed,
+            'failures': len(failed),
+            'permanent': permanent,
+            'transient': transient,
+            'rows': [{'label': label, 'state': state, 'detail': detail}
+                     for label, state, detail in rows],
+        }, ensure_ascii=False))
+        if failed:
+            sys.exit(1)
+        return
     width = max(len(row[0]) for row in rows)
-    failures = sum(1 for row in rows if row[1] == 'FAIL')
     for label, state, detail in rows:
         print(f'{label.ljust(width)}  {state}  {detail}'.rstrip())
     print()
-    if failures:
-        sys.exit(f'{failures} 项检查未通过')
+    if failed:
+        sys.exit(f'{len(failed)} 项检查未通过')
     print(f'全部 {len(rows)} 项检查通过')
 
 

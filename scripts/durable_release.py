@@ -15,6 +15,7 @@ same plan bytes, or rolled back to the recorded pre-publish state.
 import hashlib
 import json
 import re
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import unquote
@@ -229,19 +230,30 @@ def resume_journal(journal_path, backend):
     return journal['plan']
 
 
-def execute(plan, gateway, backend, prepared, tmp, timeout=300, on_stage=None):
+def execute(plan, gateway, backend, prepared, tmp, timeout=300, on_stage=None,
+            on_timing=None):
     """Run the fixed stages; durable_transaction owns every remote feed write."""
     completed = []
+    timings = {}
 
     def step(name, operation):
+        started = time.perf_counter()
         if on_stage is not None:
             on_stage(name, 'running')
         try:
             result = operation()
         except Exception as error:
+            elapsed = round(time.perf_counter() - started, 3)
+            timings[name] = elapsed
+            if on_timing is not None:
+                on_timing(name, elapsed)
             if on_stage is not None:
                 on_stage(name, 'failed')
             raise ReleaseError(name, str(error), completed) from error
+        elapsed = round(time.perf_counter() - started, 3)
+        timings[name] = elapsed
+        if on_timing is not None:
+            on_timing(name, elapsed)
         completed.append(name)
         if on_stage is not None:
             on_stage(name, 'ok')
@@ -254,7 +266,7 @@ def execute(plan, gateway, backend, prepared, tmp, timeout=300, on_stage=None):
     step('push', lambda: confirm(prepared.journal, prepared.plan))
     step('postflight', lambda: gateway.postflight(plan))
     return {'stages': completed, 'asset': asset_state,
-            'journal': str(prepared.journal)}
+            'journal': str(prepared.journal), 'timings': dict(timings)}
 
 
 def describe(error, journal=None):

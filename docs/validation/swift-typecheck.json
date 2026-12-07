@@ -1,14 +1,14 @@
 {
   "format": 1,
-  "generatedAt": "2026-11-28T07:28:25Z",
+  "generatedAt": "2026-12-07T16:43:03Z",
   "passed": true,
   "checks": {
     "debug": "pass",
     "release": "pass"
   },
   "sourceCount": {
-    "debug": 42,
-    "release": 42
+    "debug": 44,
+    "release": 44
   },
   "upcomingFeatures": [
     "DisableOutwardActorInference",
@@ -18,8 +18,8 @@
     "InferIsolatedConformances",
     "NonisolatedNonsendingByDefault"
   ],
-  "memberImportVisibilityPinnedInPbxproj": 2,
-  "sparkleProducts": "/Users/13rOKen4nGeL/Documents/Codex/2026-11-25/files-mentioned-by-the-user-readme/work/ordina-1.10.0/.build/Build/Products/Debug",
+  "memberImportVisibilityPinnedInPbxproj": 3,
+  "sparkleProducts": "/Users/13rOKen4nGeL/Documents/Developer/ordina/.build/Build/Products/Debug",
   "method": "swiftc -typecheck (full module, real upcoming features)",
   "note": "编译/类型检查验证；完整 xcodebuild 需在 macOS 原生终端执行",
   "details": {
