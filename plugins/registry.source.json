@@ -420,6 +420,458 @@
           "role": "metadata"
         }
       ]
+    },
+    "sublite": {
+      "repository": "BrOKenAG/ordina-plugin-sublite",
+      "feed": "https://brokenag.github.io/ordina-plugin-sublite/manifest-v2.json",
+      "downloadPrefix": "/BrOKenAG/ordina-plugin-sublite/releases/download/",
+      "kind": "bundle",
+      "asset": "sublite.json",
+      "source": "package",
+      "published": true,
+      "sha256": "5405cff266ec5dc0931ec8ad33ac9d82f660722f40bd3d1f2b54187e67450a57",
+      "size": 28165320,
+      "name": "SubLite",
+      "summary": "Resolve 时间线字幕识别、断句、精确对齐与写回",
+      "symbol": "captions.bubble",
+      "iconID": null,
+      "minClientVersion": "1.10.0",
+      "protocol": 2,
+      "capabilities": [
+        "resolve.utilityScript",
+        "resolve.support",
+        "macos.application"
+      ],
+      "supportDirectoryName": "SubLite Native",
+      "nativeMessagingHost": null,
+      "legacyNames": null,
+      "version": "3.0.0",
+      "files": [
+        {
+          "path": "SubLite v3.py",
+          "sha256": "17a31e95d4e83cd4a8ce04b93f576335baf729c709189dece2805135191c6bed",
+          "size": 2971,
+          "role": "utilityScript",
+          "installName": "SubLite v3.py"
+        },
+        {
+          "path": "SubLite.app/Contents/Info.plist",
+          "sha256": "1261e3d819f2c33cce8ce061b8a741484a85939404208aa38a437ba1d0e866a9",
+          "size": 612,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/MacOS/SubLite",
+          "sha256": "9871d98b9c2e206c22b40741b7b52062bbb1d5e7cd29d45209485d8785a4be84",
+          "size": 3123296,
+          "role": "application",
+          "executable": true
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/consumer.lock.json",
+          "sha256": "e6742614253641fa87738e5cbe53e9be23f2ad01ea2a1659db275cabc88b5b53",
+          "size": 110,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/controls.css",
+          "sha256": "a2a9cdedd15aaf5193785139497d72ef221cc758f1f06126a7e2ab24db9a929b",
+          "size": 383,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/controls.js",
+          "sha256": "ebfb02e8629d573a0835af2cc735de3e34c09b729aea9748f6066e5eb451e0a1",
+          "size": 2205,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/icons/123.svg",
+          "sha256": "891cf3fa2ace1cad22586502e1735ada457eb27434cbe93cf4517e16bef3e580",
+          "size": 5344,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/icons/37.svg",
+          "sha256": "06c5b7c49f1578c766050a6a9128a690e3bd7a56f205505471c70b1f65003263",
+          "size": 5989,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/icons/43.svg",
+          "sha256": "dfb0fcb7f9e07d829e613414a0f8c31e7cd5bc0e15e23b50a76ef6784f156a29",
+          "size": 9347,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/icons/README.md",
+          "sha256": "a17c86a9855057b9ae6904c6a5e461733ab084f41c2ff5e400feab95c60a192b",
+          "size": 421,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/index.html",
+          "sha256": "57e965f7d344661bb03763476bf4a585febb8fec58c4b5674083137d4982637f",
+          "size": 616,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/icons/103.svg",
+          "sha256": "63af9d6be5e7e8a24d0603df57fe30d3ae96a3dd33c5c53ad7b572913a616028",
+          "size": 7529,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/icons/113.svg",
+          "sha256": "0d07dd76741d0f26f8c2d9b87c4b3881601c11da656108ac49df3ccfb0809d63",
+          "size": 6153,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/icons/134.svg",
+          "sha256": "1592537d79644a2f8835c0fd851ed35164887fea9f14d4528c5ca06390ed2e1f",
+          "size": 7050,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/icons/187.svg",
+          "sha256": "cb0a5549eead17c8ffd389a1f943c5ad0eb027fc073ee123eedc614d160e4a9d",
+          "size": 4036,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/icons/204.svg",
+          "sha256": "a10fd1da69d395c07b554f0857c2e1b2a6cf2a83d9d42e4031c25986bcf895f0",
+          "size": 4574,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/icons/248.svg",
+          "sha256": "47b8a7e3809a520baf88e182b882292202110e0be41ecd6e6ce4b03480a86a11",
+          "size": 5703,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/icons/36.svg",
+          "sha256": "91d5c79d71d45e6e309bc424ab022263348b2b3f770c4302fc254af3686c7b3f",
+          "size": 4739,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/ordina-ui-kit-review-candidates.css",
+          "sha256": "f27ab7c41082d6e02c81816ce8fc7f044a9c446ef215b066c15c31c746f87398",
+          "size": 1595,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/ordina-ui-kit.css",
+          "sha256": "386d75ce7d1ce1031b261e4d3c958c553a786897da6b7085123f884396dccdf5",
+          "size": 54519,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/ordina-ui-kit.js",
+          "sha256": "e5d2b28c4fb1765faf5793e1f5b9f008e67b8936a1a478cb065b7d603c8e0a6f",
+          "size": 72240,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/preview.css",
+          "sha256": "2ca99ab5400a06b5716b2d69b0765ca2c75f8f96c26651373433ad48d81a6387",
+          "size": 528,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/tokens.css",
+          "sha256": "77250cd5454f92fd0898f6d0d3b2834481524e0f2a5ea121530b18772327f205",
+          "size": 2905,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/utility.css",
+          "sha256": "432fa7427b5581f852e77c082ffc7fc1be89894d080407a75cdf3fab2ec0f4b1",
+          "size": 4327,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/utility.html",
+          "sha256": "4d35f754113d1c0ab91ace1567de3c5efceb0c43f6ff1d5319f18c6928b74f46",
+          "size": 615,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/Workbench/utility.js",
+          "sha256": "4dce8b3529cce41e04ec97cbcdb28a69c74f2e9e850f9d9d6645ff2ea1627036",
+          "size": 17094,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/audio/COPYING.LGPLv2.1",
+          "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+          "size": 26517,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/audio/ffmpeg",
+          "sha256": "b680b50d9ddd04a5acb3dbe81e8de20012ef756b391c131e0f41be88f3a8670c",
+          "size": 391616,
+          "role": "application",
+          "executable": true
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/audio/ffprobe",
+          "sha256": "477c0cff3cccee8ded2a618a0b3fb82cd92a5381d423d98ad67d84acad64e32e",
+          "size": 203472,
+          "role": "application",
+          "executable": true
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/audio/libavcodec.62.dylib",
+          "sha256": "27c0c0b653e002692ac90a0186f1180e2041c0b736be4275899e16de03189f8e",
+          "size": 8270544,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/audio/libavfilter.11.dylib",
+          "sha256": "61dc5696d07b63067e7f857e4b3114d2886e55e8b450db446b31205e46e916aa",
+          "size": 249696,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/audio/libavformat.62.dylib",
+          "sha256": "2c480ec87b007ec13ff6f398bf5833946bac82efb6634f8b7c0cde4b9ac4d347",
+          "size": 1376736,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/audio/libavutil.60.dylib",
+          "sha256": "61f9cecb3f20344a34d924c1e95e57f88850c440af9ba6fecda487c0ca42a3ce",
+          "size": 607584,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/audio/libswresample.6.dylib",
+          "sha256": "d5c9a24c0946fe4946724c1b28d563834be0ed698dc08317b3a7d0ce3507b58b",
+          "size": 113120,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/audio/libswscale.9.dylib",
+          "sha256": "3bea85245429ef20ce885eda1c942c9ff7ff7eccf6a37649be63ce0f7fbc200a",
+          "size": 647264,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/audio/manifest.json",
+          "sha256": "bf463c069f21c61a7a6a47c113cc8f9d5134a9c0cde62bed3d3cd8a3866ade07",
+          "size": 865,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/audio/repair.zip",
+          "sha256": "8e269e5a646c063097df12ecd0505b287995032a1b1b7d695f6e3dfcd1cb4452",
+          "size": 5621433,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/runtime-catalog.json",
+          "sha256": "81ef141cc80329b31a715a7e9f9a6b57a6573b917839b65f4555689b83bf7be4",
+          "size": 8507,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/__init__.py",
+          "sha256": "83b146ea3cd191b1b48c9d681a8ae07a0aca6e3ae0422e17a3dbde36e64ec8cf",
+          "size": 41,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/__main__.py",
+          "sha256": "e64c2b0264670c8009f5012673c2949c8bf57a4c390c270bbcd1d63e5d5f0217",
+          "size": 2697,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/alignment.py",
+          "sha256": "fe6212522f41af6882219c7a17ccd6ee191744fc64a8fb16030ae2082a3d431d",
+          "size": 2097,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/api.py",
+          "sha256": "8715e3f122429a8b83d70b73a8f95d7644c0e432ee28c2cce8a8753827c79f6e",
+          "size": 4160,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/audio.py",
+          "sha256": "aff182e4d2ba34197dfbe5cf2f480714e3e1e53a37cb7d562f5c43169f193c6f",
+          "size": 3245,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/block_cache.py",
+          "sha256": "27581129b259ec2bab71aa803d0afe5a8043b2a7ca6f151e7970f28f858b72fb",
+          "size": 3858,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/deduplication.py",
+          "sha256": "ad4bbfdc38499ea3f96ba73de842ca5eb03e166dc375b6092943e181ef8886e3",
+          "size": 796,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/diagnostic_log.py",
+          "sha256": "3e487c4d9acdd1952f4f2febb1c722a9fe86c1d6351dcb9e45289e0b54dfa815",
+          "size": 3944,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/jobs.py",
+          "sha256": "ea09461ed0f7abcc60c50c803ca689f37c2ec5686a51eeab2bc0ead9888ab507",
+          "size": 13308,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/models.py",
+          "sha256": "943f22cd879e531dcc14c9b1331ebbc254605df4c2f8013867056fbb60c2145a",
+          "size": 6941,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/professional_names.py",
+          "sha256": "45e956195e81fb7f9d59d137b50da57048fa235e616e999c174df450f62b7eb1",
+          "size": 6974,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/seam_fixing.py",
+          "sha256": "e41699b6c5ccd7b808860e54b0d99de0bde2e023a0e1e77315ec09578e560d80",
+          "size": 4467,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/semantic_splitting.py",
+          "sha256": "08665e5fc6f5872ebcfff015a1a69d7028e79a5616e8acbd7a318aeba844b8c5",
+          "size": 9153,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/slang_cleaning.py",
+          "sha256": "d059bed57916d926658584e4f109110435a42aaf9a6c3b23be8c4a6493cc5ba6",
+          "size": 12554,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/Resources/sublite_service/text_formatting.py",
+          "sha256": "517d40e1d527651805e6ec6acd93eba1be4d7972406a3c8611775614d8c37e17",
+          "size": 4117,
+          "role": "application"
+        },
+        {
+          "path": "SubLite.app/Contents/_CodeSignature/CodeResources",
+          "sha256": "eaabcd087a33d23ccffdbabdb56ff9e53781496f87a75afdb03065657a6bc9b2",
+          "size": 15166,
+          "role": "application"
+        },
+        {
+          "path": "plugin.json",
+          "sha256": "c08dfa1f945e6896b8c31c075a2a346c4350640de12d49a61db5bd46b504905f",
+          "size": 6886,
+          "role": "metadata"
+        },
+        {
+          "path": "resolve_bridge/audio_extract.py",
+          "sha256": "200a787111f3b9feb55b552e16770a2a1009c67db01ff83e68823a0af7229f38",
+          "size": 35865,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/audio_tools.py",
+          "sha256": "e8662d0120b3564f133c1b408d1398102430a6a2cbfedc71ca682190118902f6",
+          "size": 3098,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/bridge.py",
+          "sha256": "ee30bbb9e123702998b309e513c1de3ff83c7bf26f95a5c96e5e9de8a7d1cced",
+          "size": 11963,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/cleanup_rules.py",
+          "sha256": "7d0007013b65fd3548abc78899ec7ff91338e40e7157de1f99ea8ba3339e1af4",
+          "size": 8838,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/cnnum_rules.py",
+          "sha256": "71f5c794d201f167eabc9bc3cec2eaed9af75fe2f443fd23ecd71103387d129c",
+          "size": 7983,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/diagnostic_log.py",
+          "sha256": "3e487c4d9acdd1952f4f2febb1c722a9fe86c1d6351dcb9e45289e0b54dfa815",
+          "size": 3944,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/render_fallback.py",
+          "sha256": "78ce898a48de8167b5c783de8219e136ec95722d7556226d159549b40e0de03f",
+          "size": 7652,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/runtime_paths.py",
+          "sha256": "a1a4131fa49830851907bb45828fc11610efd96e8cc7b91b0da0e99871025221",
+          "size": 2031,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/segment_rules.py",
+          "sha256": "c360080654d30a9589925648c26ea65bfcc0d175c35bc2792cb644a6492be3ce",
+          "size": 16938,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/subtitle_io.py",
+          "sha256": "10cb3034844ab0ebc57984af0355b1dccb6f23df51c1b297e3a62ac77684e044",
+          "size": 12245,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/subtitle_rules.py",
+          "sha256": "013d6cd7955d81a7e407262a326c9aa83da1858818d8fecd67f2ceeac7efcee5",
+          "size": 6150,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/subtitle_writeback.py",
+          "sha256": "1b6d583c38d48ee865488ca3df3a1f4e9a8768da40ed513583e52fb67335862e",
+          "size": 25969,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/textcase_rules.py",
+          "sha256": "f17f0270e2928b501bf62c36a4b4d506949ed23d50f72572acf0686e3a9a1fc7",
+          "size": 3367,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/timecode.py",
+          "sha256": "7e52fe36f6dc9a3375083e07abd15d1e92d6c588f0ed2b33c2f435c016894ec9",
+          "size": 9752,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/timing_rules.py",
+          "sha256": "1b209ec4c5a6b23e2fcf536433454716ddf4f7e6ad7666fa32d89a1d4fbd949f",
+          "size": 2523,
+          "role": "support"
+        }
+      ]
     }
   }
 }
