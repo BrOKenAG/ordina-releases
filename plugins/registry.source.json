@@ -429,8 +429,8 @@
       "asset": "sublite.json",
       "source": "package",
       "published": true,
-      "sha256": "5405cff266ec5dc0931ec8ad33ac9d82f660722f40bd3d1f2b54187e67450a57",
-      "size": 28165320,
+      "sha256": "644ff287fbcae96a6873a206b43a7e78deb441cc667f8756773d6aaf7edcb0d0",
+      "size": 28187528,
       "name": "SubLite",
       "summary": "Resolve 时间线字幕识别、断句、精确对齐与写回",
       "symbol": "captions.bubble",
@@ -445,7 +445,7 @@
       "supportDirectoryName": "SubLite Native",
       "nativeMessagingHost": null,
       "legacyNames": null,
-      "version": "3.0.0",
+      "version": "3.0.1",
       "files": [
         {
           "path": "SubLite v3.py",
@@ -456,14 +456,14 @@
         },
         {
           "path": "SubLite.app/Contents/Info.plist",
-          "sha256": "1261e3d819f2c33cce8ce061b8a741484a85939404208aa38a437ba1d0e866a9",
+          "sha256": "851fc5b6d50262d45717a01f7ec1526387a7d66b9d1299d0aadb518d5fad873c",
           "size": 612,
           "role": "application"
         },
         {
           "path": "SubLite.app/Contents/MacOS/SubLite",
-          "sha256": "9871d98b9c2e206c22b40741b7b52062bbb1d5e7cd29d45209485d8785a4be84",
-          "size": 3123296,
+          "sha256": "da1c5a5de0a4a685faee5b82da880db2e45e2bb25c16cd63c929e5eea858a879",
+          "size": 3139952,
           "role": "application",
           "executable": true
         },
@@ -777,7 +777,7 @@
         },
         {
           "path": "plugin.json",
-          "sha256": "c08dfa1f945e6896b8c31c075a2a346c4350640de12d49a61db5bd46b504905f",
+          "sha256": "9cf850f4077660d3521be8c843fbfea7601e1c27e67bcd2410ea631f5a1e66b7",
           "size": 6886,
           "role": "metadata"
         },
