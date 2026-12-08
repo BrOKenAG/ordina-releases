@@ -429,8 +429,8 @@
       "asset": "sublite.json",
       "source": "package",
       "published": true,
-      "sha256": "644ff287fbcae96a6873a206b43a7e78deb441cc667f8756773d6aaf7edcb0d0",
-      "size": 28187528,
+      "sha256": "ddcf17f041b67e438ecc66e297bd256e33196d0b5017b2c74b43396506231f38",
+      "size": 29552606,
       "name": "SubLite",
       "summary": "Resolve 时间线字幕识别、断句、精确对齐与写回",
       "symbol": "captions.bubble",
@@ -445,7 +445,7 @@
       "supportDirectoryName": "SubLite Native",
       "nativeMessagingHost": null,
       "legacyNames": null,
-      "version": "3.0.1",
+      "version": "3.2.0",
       "files": [
         {
           "path": "SubLite v3.py",
@@ -456,14 +456,14 @@
         },
         {
           "path": "SubLite.app/Contents/Info.plist",
-          "sha256": "851fc5b6d50262d45717a01f7ec1526387a7d66b9d1299d0aadb518d5fad873c",
+          "sha256": "8a882d24b833853c724d078a6d006a013cde64d1ee15a07049abda0e48f037db",
           "size": 612,
           "role": "application"
         },
         {
           "path": "SubLite.app/Contents/MacOS/SubLite",
-          "sha256": "da1c5a5de0a4a685faee5b82da880db2e45e2bb25c16cd63c929e5eea858a879",
-          "size": 3139952,
+          "sha256": "77fd461d345118b68c3e62c355f851a72464738e6382ed3e2eae23c4de5a0882",
+          "size": 4104208,
           "role": "application",
           "executable": true
         },
@@ -481,8 +481,8 @@
         },
         {
           "path": "SubLite.app/Contents/Resources/Workbench/controls.js",
-          "sha256": "ebfb02e8629d573a0835af2cc735de3e34c09b729aea9748f6066e5eb451e0a1",
-          "size": 2205,
+          "sha256": "42aa981bf9d59b67e7da5c652b2b3a420e82a12eb2f35bc6e6cdc09d234b939e",
+          "size": 2222,
           "role": "application"
         },
         {
@@ -601,8 +601,8 @@
         },
         {
           "path": "SubLite.app/Contents/Resources/Workbench/utility.js",
-          "sha256": "4dce8b3529cce41e04ec97cbcdb28a69c74f2e9e850f9d9d6645ff2ea1627036",
-          "size": 17094,
+          "sha256": "7097ebe6e873a8bcb232d653b8fae5545aa9866b5b43771d1b0403278b6e7b8f",
+          "size": 17220,
           "role": "application"
         },
         {
@@ -771,14 +771,14 @@
         },
         {
           "path": "SubLite.app/Contents/_CodeSignature/CodeResources",
-          "sha256": "eaabcd087a33d23ccffdbabdb56ff9e53781496f87a75afdb03065657a6bc9b2",
+          "sha256": "b6056943b5025c7d2777ae4185535379baefa7145a8f3157cb140825f44f759c",
           "size": 15166,
           "role": "application"
         },
         {
           "path": "plugin.json",
-          "sha256": "9cf850f4077660d3521be8c843fbfea7601e1c27e67bcd2410ea631f5a1e66b7",
-          "size": 6886,
+          "sha256": "5f03c64e78932b8b6317a473518d37704defd6e3e1eebc65767ecdb47fe19b4b",
+          "size": 6947,
           "role": "metadata"
         },
         {
@@ -795,14 +795,14 @@
         },
         {
           "path": "resolve_bridge/bridge.py",
-          "sha256": "ee30bbb9e123702998b309e513c1de3ff83c7bf26f95a5c96e5e9de8a7d1cced",
-          "size": 11963,
+          "sha256": "e8f4018d3a82d7673870787c0fdbc4825dbd0c3ed04162e14f5a170bb98042fd",
+          "size": 14307,
           "role": "support"
         },
         {
           "path": "resolve_bridge/cleanup_rules.py",
-          "sha256": "7d0007013b65fd3548abc78899ec7ff91338e40e7157de1f99ea8ba3339e1af4",
-          "size": 8838,
+          "sha256": "d33e9afcfc95687fb547558aa10b2822fa4460dc67b729983e668ad63630ff7f",
+          "size": 22377,
           "role": "support"
         },
         {
@@ -831,20 +831,26 @@
         },
         {
           "path": "resolve_bridge/segment_rules.py",
-          "sha256": "c360080654d30a9589925648c26ea65bfcc0d175c35bc2792cb644a6492be3ce",
-          "size": 16938,
+          "sha256": "37fba16c24bd32665aeee9f2a115dc23a3588cc55c9e059d722fe72edf7df741",
+          "size": 20548,
+          "role": "support"
+        },
+        {
+          "path": "resolve_bridge/semantic_resegment.py",
+          "sha256": "fb4e8f2d9b3189ce9fe45d4e5811d8738823fdcbacc58c85387ffdc456e2eaff",
+          "size": 33289,
           "role": "support"
         },
         {
           "path": "resolve_bridge/subtitle_io.py",
-          "sha256": "10cb3034844ab0ebc57984af0355b1dccb6f23df51c1b297e3a62ac77684e044",
-          "size": 12245,
+          "sha256": "c7f6248bbda5feab5b9df143198fb45118588c8015bafa7460e1512bd5ac269b",
+          "size": 18636,
           "role": "support"
         },
         {
           "path": "resolve_bridge/subtitle_rules.py",
-          "sha256": "013d6cd7955d81a7e407262a326c9aa83da1858818d8fecd67f2ceeac7efcee5",
-          "size": 6150,
+          "sha256": "7c3cad20aa69e9da6a1b587d3fb44097121b04c983cad77d98f339ea861f44c0",
+          "size": 6291,
           "role": "support"
         },
         {
