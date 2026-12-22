@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><title>OrdinaDev</title><item><title>OrdinaDev 0.1.0</title><sparkle:version>1</sparkle:version><sparkle:shortVersionString>0.1.0</sparkle:shortVersionString><sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion><enclosure url="https://github.com/BrOKenAG/ordina-releases/releases/download/ordinadev-v0.1.0-build.1/OrdinaDev-0.1.0-1.zip" type="application/octet-stream" length="4741210" sparkle:edSignature="Y7Qa2/jpVIExXxvfMwxWLFYpTHprAAQckQh0pY1HGi65BlXFlsFLSpIFvNplnCNpGRmqGzhyjwiVggqJCooCAQ=="></enclosure></item></channel></rss><!-- sparkle-signatures:
+edSignature: wws9AC/h9AHpbo5CJlgXwoRCTGO7f4hDYlTy7OWrGkjp3C4E0nEM5q2K+OswhN+KZN9mTZNLR09E7TKyqPDgCw==
+length: 931
+-->
