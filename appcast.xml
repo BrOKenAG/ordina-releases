@@ -6,6 +6,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>ordina</title>
         <item>
+            <title>1.11.0</title>
+            <pubDate>Wed, 23 Dec 2026 01:21:16 +0800</pubDate>
+            <link>https://github.com/BrOKenAG/ordina-releases/releases</link>
+            <sparkle:version>41</sparkle:version>
+            <sparkle:shortVersionString>1.11.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/BrOKenAG/ordina-releases/releases/download/v1.11.0-build.41/ordina-1.11.0-build.41.dmg" length="2632041" type="application/octet-stream" sparkle:edSignature="trlFDdjCpInOzkTttHTOd+FCs0+UHiI9pszDoTPqNNU5kEho61s36hQeYsqAXEAHveAl8TxSsxidak0m5pJqBw=="/>
+        </item>
+        <item>
             <title>1.10.4</title>
             <pubDate>Thu, 10 Dec 2026 18:36:58 +0800</pubDate>
             <link>https://github.com/BrOKenAG/ordina-releases/releases</link>
@@ -87,6 +97,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: T1ko5JwstVc77NQRP9G+T65vNEwbcaZVIldL6Ro/3ireMlfeyjuDX79MLvQ7jmT0pfi052xJA1hBVTP0XkGeCw==
-length: 6628
+edSignature: YoEgucKruzdQgZZ2/dpwufAJmuK7THb2ol/H3aXIMe5bhHiykn7yb6+BKFb6bpVRBRzqwxGEYCkuw5/A+PLdBQ==
+length: 7414
 -->
