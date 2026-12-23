@@ -57,7 +57,7 @@
 
 插件列表来自签名 Registry，不在客户端里写死：新增插件只需发布插件仓库并更新 Registry，已发布的 ordina 会自动发现、展示、安装和更新，不需要重新编译或重新发布客户端。协议字段与发布流程见 [docs/plugin-distribution.md](docs/plugin-distribution.md)。
 
-发布插件不需要命令行：设置页的「测试选项」里有默认隐藏的开发者中心，拖入 ZIP 即可本地测试、预览并正式发布，发布引擎独立部署、可单独更新与回滚。使用说明与 ZIP 规范见 [docs/developer-center.md](docs/developer-center.md)。
+自 ordina 1.11.0 起，插件发布功能已迁移至独立客户端 OrdinaDev；软件与插件仍使用独立更新通道。
 
 ### Minutes Roughcut
 
@@ -88,50 +88,8 @@ Resolve     2026/Q4/1120_示例项目/示例项目
 
 也可以输入 `20261120_示例项目`，明确指定日期。Resolve 中的项目分组使用 `MMDD_项目名`，该层不重复年份。
 
-## 从源码构建
+## 仓库说明
 
-需要完整 Xcode 26 或更新版本、命令行工具和 Python 3。Swift Package Manager 会获取固定版本的 Sparkle 2.10.1。
-
-```sh
-git clone https://github.com/BrOKenAG/ordina-releases.git ordina
-cd ordina
-python3 scripts/build_app.py --output dist/ordina.app
-```
-
-也可以用 Xcode 打开 `Ordina.xcodeproj`，选择共享 Scheme `Ordina`。构建脚本默认输出到桌面；指定 `--output` 可以改变位置。
-
-构建脚本使用标准 `xcodebuild`，需在**本地非沙盒终端**（如「终端」App）或 Xcode 内运行。SwiftPM 解析依赖时会调用 `sandbox-exec`，在受沙盒限制的自动化环境中会被系统拒绝（报 `sandbox_apply: Operation not permitted`）。这属于运行环境的权限限制，不是工程配置问题；可先用 `/usr/bin/sandbox-exec -p '(version 1)(allow default)' /bin/echo OK` 检查该终端是否可用。
-
-生成 DMG 还需要 Python 3.10 或更新版本及打包依赖：
-
-```sh
-python3 -m pip install --target .build/dmg-libs -r requirements-build.txt
-python3 scripts/build_distribution.py --output dist --release-label build.30
-```
-
-运行验证：
-
-```sh
-python3 scripts/verify.py
-python3 Tests/verify_app.py dist/ordina.app
-```
-
-测试使用临时目录和替代 Resolve 对象。App 构建与签名验证单独执行。
-
-## 源码结构
-
-```text
-Ordina.xcodeproj/       Xcode 工程、共享 Scheme 和依赖锁定
-Ordina/                SwiftUI 界面、Resolve 连接与归档服务
-  Design/              主题、控件和图标几何
-Integrations/           Project Setup 及可选 Resolve 插件
-config/Info.plist       更新地址、验证公钥与更新偏好默认值
-scripts/               构建、DMG 打包、验证和更新清单生成
-Tests/                 Python 回归测试与 Swift 验证
-design/                当前图标母版及生成说明
-installer/             DMG 安装背景
-docs/                  发布流程、数据兼容与使用说明
-appcast.xml            已发布版本的签名更新清单
-```
+本仓库仅用于公开发行与更新分发。应用源码已迁至独立源码仓库；请通过 Releases 下载安装包。历史源码仍保留在之前的 Git 提交及 Tag 中。
 
 发布更新与标准流程见 [发布说明](docs/releases.md)，插件仓库拓扑与签名注册表见 [插件分发架构](docs/plugin-distribution.md)，插件发布工具见 [开发者中心](docs/developer-center.md)。早期标识、数据文件和脚本兼容关系见 [数据兼容说明](docs/compatibility.md)。使用与数据处理说明见 [使用说明](docs/usage-notice.md)，第三方授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

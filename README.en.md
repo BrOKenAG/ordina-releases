@@ -48,7 +48,7 @@ Install or update scripts from ordina's plugin manager. Open them from Resolve's
 
 The plugin list comes from a signed registry rather than being hardcoded in the app. Adding a plugin only requires publishing its repository and updating the registry: an already-shipped ordina discovers, displays, installs, and updates it without rebuilding or re-releasing the client. See [docs/plugin-distribution.md](docs/plugin-distribution.md) for the descriptor fields and release flow.
 
-Releasing a plugin needs no shell: a hidden developer centre in the test options accepts a ZIP, runs a local test, previews the exact changes and publishes through the durable transaction. The publishing engine is deployed separately from the app and can be updated and rolled back on its own. See [docs/developer-center.md](docs/developer-center.md).
+Since ordina 1.11.0, plugin publishing is handled by the independent OrdinaDev client. Application and plugin update channels remain separate.
 
 ## Minutes Roughcut
 
@@ -66,19 +66,9 @@ Minutes Roughcut sends the ranges you keep in a Feishu Minutes transcript to DaV
 
 In Project Setup's archive status window, you can register original footage locations, scan manually, enable automatic archiving, and adjust the scan interval. The default background scan interval is five seconds. Registered original footage remains referenced at its existing location. Automatic processing only handles eligible media when its safety conditions are met; image sequences and other complex media may require manual attention.
 
-## Build from source
+## Repository scope
 
-Requires Xcode 26 or later, Xcode Command Line Tools, and Python 3. Swift Package Manager downloads the pinned Sparkle dependency.
-
-```sh
-git clone https://github.com/BrOKenAG/ordina-releases.git ordina
-cd ordina
-python3 scripts/build_app.py --output dist/ordina.app
-```
-
-You can also open `Ordina.xcodeproj` in Xcode and select the `Ordina` scheme. Run the source verification suite with `python3 scripts/verify.py`.
-
-The build script uses standard `xcodebuild` and must run from a local, non-sandboxed terminal (or from Xcode itself). SwiftPM resolves package dependencies through `sandbox-exec`, which is denied in sandboxed automation environments (`sandbox_apply: Operation not permitted`). This is an environment permission limit, not a project configuration issue; check a terminal first with `/usr/bin/sandbox-exec -p '(version 1)(allow default)' /bin/echo OK`.
+This public repository is for releases and update distribution. Application source is maintained separately; download installers from Releases. Historical source remains available in previous Git commits and tags.
 
 ## Project documentation
 
