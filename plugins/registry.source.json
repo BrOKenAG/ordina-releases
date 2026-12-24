@@ -335,7 +335,7 @@
       "asset": "Multicam.Tools.py",
       "installName": "Multicam Tools.py",
       "source": "Multicam Tools.py",
-      "published": true,
+      "published": false,
       "version": "2.1",
       "sha256": "145c1af43e950220bb839f2e187c12abe8382c5673d745659d794535675883b0",
       "size": 37757,
@@ -346,7 +346,8 @@
       "protocol": 2,
       "capabilities": [
         "resolve.utilityScript"
-      ]
+      ],
+      "everPublished": true
     },
     "import-yueliu": {
       "repository": "BrOKenAG/ordina-plugins",
