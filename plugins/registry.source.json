@@ -355,7 +355,7 @@
       "kind": "bundle",
       "asset": "import-yueliu.json",
       "source": "package",
-      "published": true,
+      "published": false,
       "sha256": "712ca04f0bba478beee8ceb53c1c7908cc30f570bed0f1ed40a1bf860667d95b",
       "size": 87456,
       "name": "Import YueLiu",
@@ -385,7 +385,8 @@
           "size": 433,
           "role": "metadata"
         }
-      ]
+      ],
+      "everPublished": true
     },
     "sublite": {
       "repository": "BrOKenAG/ordina-plugins",
