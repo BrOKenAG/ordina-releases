@@ -1,11 +1,11 @@
 {
   "format": 2,
-  "_comment": "唯一插件元数据源。所有签名清单由 scripts/build_feeds.py 从本文件派生，禁止手工编辑 registry.json / plugins/manifest.json / 各插件仓库 manifest.json。name/summary/symbol/minClientVersion/capabilities 构成客户端展示与安装所需的全部插件描述；files 由发布事务在 GATE 通过后写入。",
+  "_comment": "唯一插件元数据源（ordina-plugins）。所有签名清单由 build_feeds.py 派生，禁止手工编辑。",
   "plugins": {
     "minutes": {
-      "repository": "BrOKenAG/ordina-plugin-minutes",
-      "feed": "https://brokenag.github.io/ordina-plugin-minutes/manifest-v2.json",
-      "downloadPrefix": "/BrOKenAG/ordina-plugin-minutes/releases/download/",
+      "repository": "BrOKenAG/ordina-plugins",
+      "feed": "https://brokenag.github.io/ordina-plugins/plugins/minutes/manifest-v2.json",
+      "downloadPrefix": "/BrOKenAG/ordina-plugins/releases/download/",
       "kind": "bundle",
       "asset": "minutes.json",
       "source": "Minutes Roughcut",
@@ -325,17 +325,12 @@
           "size": 6140,
           "role": "metadata"
         }
-      ],
-      "legacy": {
-        "version": "0.2.0",
-        "sha256": "8ee9e102a4e80ad8063596748d0d037edcf711da6cc182917c6ad52abcf8010c",
-        "asset": "minutes.json"
-      }
+      ]
     },
     "multicam": {
-      "repository": "BrOKenAG/ordina-plugin-multicam",
-      "feed": "https://brokenag.github.io/ordina-plugin-multicam/manifest-v2.json",
-      "downloadPrefix": "/BrOKenAG/ordina-plugin-multicam/releases/download/",
+      "repository": "BrOKenAG/ordina-plugins",
+      "feed": "https://brokenag.github.io/ordina-plugins/plugins/multicam/manifest-v2.json",
+      "downloadPrefix": "/BrOKenAG/ordina-plugins/releases/download/",
       "kind": "script",
       "asset": "Multicam.Tools.py",
       "installName": "Multicam Tools.py",
@@ -351,41 +346,12 @@
       "protocol": 2,
       "capabilities": [
         "resolve.utilityScript"
-      ],
-      "legacy": {
-        "version": "2.1",
-        "sha256": "145c1af43e950220bb839f2e187c12abe8382c5673d745659d794535675883b0",
-        "asset": "Multicam.Tools.py"
-      }
-    },
-    "yueliu": {
-      "repository": "BrOKenAG/ordina-plugin-yueliu",
-      "feed": "https://brokenag.github.io/ordina-plugin-yueliu/manifest-v2.json",
-      "downloadPrefix": "/BrOKenAG/ordina-plugin-yueliu/releases/download/",
-      "kind": "script",
-      "asset": "Import.YueLiu.py",
-      "installName": "Import YueLiu.py",
-      "source": "Import YueLiu.py",
-      "published": false,
-      "version": "1.0.0",
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-      "size": 1,
-      "name": "Import YueLiu",
-      "summary": "导入阅流审片意见",
-      "symbol": "text.bubble",
-      "minClientVersion": "1.9.6",
-      "protocol": 2,
-      "capabilities": [
-        "resolve.utilityScript"
-      ],
-      "legacyNames": [
-        "导入阅流.py"
       ]
     },
     "import-yueliu": {
-      "repository": "BrOKenAG/ordina-plugin-import-yueliu",
-      "feed": "https://brokenag.github.io/ordina-plugin-import-yueliu/manifest-v2.json",
-      "downloadPrefix": "/BrOKenAG/ordina-plugin-import-yueliu/releases/download/",
+      "repository": "BrOKenAG/ordina-plugins",
+      "feed": "https://brokenag.github.io/ordina-plugins/plugins/import-yueliu/manifest-v2.json",
+      "downloadPrefix": "/BrOKenAG/ordina-plugins/releases/download/",
       "kind": "bundle",
       "asset": "import-yueliu.json",
       "source": "package",
@@ -422,9 +388,9 @@
       ]
     },
     "sublite": {
-      "repository": "BrOKenAG/ordina-plugin-sublite",
-      "feed": "https://brokenag.github.io/ordina-plugin-sublite/manifest-v2.json",
-      "downloadPrefix": "/BrOKenAG/ordina-plugin-sublite/releases/download/",
+      "repository": "BrOKenAG/ordina-plugins",
+      "feed": "https://brokenag.github.io/ordina-plugins/plugins/sublite/manifest-v2.json",
+      "downloadPrefix": "/BrOKenAG/ordina-plugins/releases/download/",
       "kind": "bundle",
       "asset": "sublite.json",
       "source": "package",
