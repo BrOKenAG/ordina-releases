@@ -840,45 +840,6 @@
           "role": "support"
         }
       ]
-    },
-    "demo-test-plugin": {
-      "repository": "BrOKenAG/ordina-plugins",
-      "feed": "https://brokenag.github.io/ordina-plugins/plugins/demo-test-plugin/manifest-v2.json",
-      "downloadPrefix": "/BrOKenAG/ordina-plugins/releases/download/",
-      "kind": "bundle",
-      "asset": "demo-test-plugin.json",
-      "source": "package",
-      "published": true,
-      "sha256": "e202eb2077238cf7339457b4431519afba375245610c129212156eeb7a984513",
-      "size": 714,
-      "name": "Demo Test Plugin",
-      "summary": "OrdinaDev 发布流程测试用示例插件",
-      "symbol": "puzzlepiece.extension",
-      "iconID": null,
-      "minClientVersion": "1.10.0",
-      "protocol": 2,
-      "capabilities": [
-        "resolve.utilityScript"
-      ],
-      "supportDirectoryName": null,
-      "nativeMessagingHost": null,
-      "legacyNames": null,
-      "version": "1.0.0",
-      "files": [
-        {
-          "path": "demo-test-plugin.py",
-          "sha256": "f6236395f0bb57b5c1e707f29e82044a237e02ded7a4618b6f6797ef133af7e6",
-          "size": 44,
-          "role": "utilityScript",
-          "installName": "Demo Test Plugin.py"
-        },
-        {
-          "path": "plugin.json",
-          "sha256": "ac01d71dea3448aa4e4ba69f9f8c2841f4f645595b3cafca4e3742e5f6929d31",
-          "size": 409,
-          "role": "metadata"
-        }
-      ]
     }
   }
 }
