@@ -397,8 +397,8 @@
       "asset": "sublite.json",
       "source": "package",
       "published": true,
-      "sha256": "ba2a2c7a0dcd721d97f7aa19d36a5c398daa437cf1e5430e0bc93fbb54c33583",
-      "size": 29639521,
+      "sha256": "6e7ac62912f4f7fd9d7cce12bb7f98f3d71555cf683d7247e9287781273d0716",
+      "size": 29841325,
       "name": "SubLite",
       "summary": "Resolve 时间线字幕识别、断句、精确对齐与写回",
       "symbol": "captions.bubble",
@@ -413,7 +413,7 @@
       "supportDirectoryName": "SubLite Native",
       "nativeMessagingHost": null,
       "legacyNames": null,
-      "version": "3.2.2",
+      "version": "3.2.3",
       "files": [
         {
           "path": "SubLite v3.py",
@@ -424,14 +424,14 @@
         },
         {
           "path": "SubLite.app/Contents/Info.plist",
-          "sha256": "b2d3f3fe364a842938688057736c4fa1197d79f187afbef2363b9541525bd669",
+          "sha256": "2e0031fc1b7245091747109b3d4116d7003b1555699a7ddc8b54b4293068eb7e",
           "size": 612,
           "role": "application"
         },
         {
           "path": "SubLite.app/Contents/MacOS/SubLite",
-          "sha256": "dd9e737493fb2f7316541e75c01ec6dcd030429ea650744f7a503037c45f46ab",
-          "size": 4121056,
+          "sha256": "118e7aac3580390a59838801ea1ef4d1531f7280b59105ab2e1531efeab511ef",
+          "size": 4269216,
           "role": "application",
           "executable": true
         },
@@ -563,8 +563,8 @@
         },
         {
           "path": "SubLite.app/Contents/Resources/Workbench/utility.js",
-          "sha256": "706e511aaba5623f72280b623fa3d68c733ae7ada4f4a12b8e93856ae85542c5",
-          "size": 18787,
+          "sha256": "2d06c1c057878c33c1f72a8906fa420cd777fb4f0faa304c3c07c32633404a72",
+          "size": 19291,
           "role": "application"
         },
         {
@@ -733,20 +733,20 @@
         },
         {
           "path": "SubLite.app/Contents/_CodeSignature/CodeResources",
-          "sha256": "f43ce5f45b9d403de2673d9febbb0c5d2e5271de391a7bf6d578cd69f0e69b9c",
+          "sha256": "e1c4277e0da25c8d3e452a2c8112bd25f4c0d84060cbeafae558425e3d6a131f",
           "size": 14904,
           "role": "application"
         },
         {
           "path": "plugin.json",
-          "sha256": "f8b979e4625941fd404ed1c5d31128662557e4ee4098f4f410c4cb1eb7a1ea70",
+          "sha256": "bb02635e99de3a0d6f4ef116bcd0b3d8e496e2b8362592e979c7c14bbfe55e4d",
           "size": 6838,
           "role": "metadata"
         },
         {
           "path": "resolve_bridge/audio_extract.py",
-          "sha256": "69229c6719f008832e8c516ca0f7946fa281f6705aabbd556016fd16fc7bf8b3",
-          "size": 36706,
+          "sha256": "ee7d0e58ccb7ac6dfb900f672e61699c882953431a6fa321571e13fcba7a6340",
+          "size": 37606,
           "role": "support"
         },
         {
@@ -757,8 +757,8 @@
         },
         {
           "path": "resolve_bridge/bridge.py",
-          "sha256": "e8f4018d3a82d7673870787c0fdbc4825dbd0c3ed04162e14f5a170bb98042fd",
-          "size": 14307,
+          "sha256": "0b850b749ef68b6fb203f3b35317d5d0e03c531541b9ddb223669125e3f7edbe",
+          "size": 14332,
           "role": "support"
         },
         {
@@ -781,8 +781,8 @@
         },
         {
           "path": "resolve_bridge/render_fallback.py",
-          "sha256": "ed5e52b5130cdc5b279f560ecfb112fd893e4410a8e95a4f3d0a7825da579f78",
-          "size": 8024,
+          "sha256": "d2b643eda10ca122ce00fc902ea2686c0fcf1cddbe17651bc9ef78e6de69933d",
+          "size": 9185,
           "role": "support"
         },
         {
@@ -799,8 +799,8 @@
         },
         {
           "path": "resolve_bridge/semantic_resegment.py",
-          "sha256": "fb4e8f2d9b3189ce9fe45d4e5811d8738823fdcbacc58c85387ffdc456e2eaff",
-          "size": 33289,
+          "sha256": "12ab0f442d4cf785b74c6740de0e4ee0cb0f6633385f4c49a36402c8ea952135",
+          "size": 33375,
           "role": "support"
         },
         {
@@ -829,8 +829,8 @@
         },
         {
           "path": "resolve_bridge/timecode.py",
-          "sha256": "7e52fe36f6dc9a3375083e07abd15d1e92d6c588f0ed2b33c2f435c016894ec9",
-          "size": 9752,
+          "sha256": "2d72c47de3babf092e7bd116bc60bc5bdcbbbdf9fb002a2b9184dab655df0c6d",
+          "size": 10271,
           "role": "support"
         },
         {
