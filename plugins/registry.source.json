@@ -397,8 +397,8 @@
       "asset": "sublite.json",
       "source": "package",
       "published": true,
-      "sha256": "6e7ac62912f4f7fd9d7cce12bb7f98f3d71555cf683d7247e9287781273d0716",
-      "size": 29841325,
+      "sha256": "517804742fcbdc34f782739949d40e86240da250d71f025e61f7948d801a93fe",
+      "size": 29997245,
       "name": "SubLite",
       "summary": "Resolve 时间线字幕识别、断句、精确对齐与写回",
       "symbol": "captions.bubble",
@@ -413,24 +413,24 @@
       "supportDirectoryName": "SubLite Native",
       "nativeMessagingHost": null,
       "legacyNames": null,
-      "version": "3.2.3",
+      "version": "3.2.4",
       "files": [
         {
           "path": "SubLite v3.py",
-          "sha256": "17a31e95d4e83cd4a8ce04b93f576335baf729c709189dece2805135191c6bed",
-          "size": 2971,
+          "sha256": "14841114d7645a57820738e1dc2a0399a63357068e9d039132d2ec289fc014e3",
+          "size": 3115,
           "role": "utilityScript",
           "installName": "SubLite v3.py"
         },
         {
           "path": "SubLite.app/Contents/Info.plist",
-          "sha256": "2e0031fc1b7245091747109b3d4116d7003b1555699a7ddc8b54b4293068eb7e",
+          "sha256": "fd507c6f6d4943d4b7e81c65c1043132fc9d1d6f47b1dd36845032bf3397f5ad",
           "size": 612,
           "role": "application"
         },
         {
           "path": "SubLite.app/Contents/MacOS/SubLite",
-          "sha256": "118e7aac3580390a59838801ea1ef4d1531f7280b59105ab2e1531efeab511ef",
+          "sha256": "281d2c2ec0670289979aab5a8730dc9ccb0eee7dbf4514e1c7a9634afe8c3671",
           "size": 4269216,
           "role": "application",
           "executable": true
@@ -473,8 +473,8 @@
         },
         {
           "path": "SubLite.app/Contents/Resources/Workbench/index.html",
-          "sha256": "5468646bff6cd5e7c44490b1847ef59beafee842ba0ad6fa5d40eac85238f3a8",
-          "size": 653,
+          "sha256": "22a80af789547b24e71a6d454271149e69106b6a1f89fd3d0ad9b5a065d0426b",
+          "size": 694,
           "role": "application"
         },
         {
@@ -521,20 +521,20 @@
         },
         {
           "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/ordina-ui-kit-review-candidates.css",
-          "sha256": "547e55d72a7e5874cdecccc4a278d530c3cdca67e039ebd2c944cbce01c5ef61",
+          "sha256": "497f4aeabb175d462917a7aa7ea819ec8cbbd76ffe8df53e96a4ed8dd7437723",
           "size": 1595,
           "role": "application"
         },
         {
           "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/ordina-ui-kit.css",
-          "sha256": "bda17eb94b184632ad4811d13d1fa159c211ceac013867d63855087f45716c3b",
-          "size": 73925,
+          "sha256": "6ef380cda69567701ac5859a321b67d9b9b24b92b26e798e5f2557110ccd389b",
+          "size": 74337,
           "role": "application"
         },
         {
           "path": "SubLite.app/Contents/Resources/Workbench/ui-kit/ordina-ui-kit.js",
-          "sha256": "28c31d5eea728de6539906674662837979d54c3f796791d0b19dd90e1521912c",
-          "size": 98276,
+          "sha256": "2d6359e1df5c1f52c440e4cd71ecf3bce67338c12d8a019a803fd8a93bfddc35",
+          "size": 210742,
           "role": "application"
         },
         {
@@ -563,8 +563,8 @@
         },
         {
           "path": "SubLite.app/Contents/Resources/Workbench/utility.js",
-          "sha256": "2d06c1c057878c33c1f72a8906fa420cd777fb4f0faa304c3c07c32633404a72",
-          "size": 19291,
+          "sha256": "c8acb7ccc5011785d913d13086a7b769da0ed56f6fbb2c0e14f4de221f2458d6",
+          "size": 19439,
           "role": "application"
         },
         {
@@ -733,20 +733,20 @@
         },
         {
           "path": "SubLite.app/Contents/_CodeSignature/CodeResources",
-          "sha256": "e1c4277e0da25c8d3e452a2c8112bd25f4c0d84060cbeafae558425e3d6a131f",
+          "sha256": "cd716a18a02ba0fb1b707bcfe1a883aeebdcba8be3a89b23fc38dcccc97831a8",
           "size": 14904,
           "role": "application"
         },
         {
           "path": "plugin.json",
-          "sha256": "bb02635e99de3a0d6f4ef116bcd0b3d8e496e2b8362592e979c7c14bbfe55e4d",
+          "sha256": "a8eca8cbe337e9dc5b257efd7d5ba305464c0c3aa226f904e140da591e9b98fd",
           "size": 6838,
           "role": "metadata"
         },
         {
           "path": "resolve_bridge/audio_extract.py",
-          "sha256": "ee7d0e58ccb7ac6dfb900f672e61699c882953431a6fa321571e13fcba7a6340",
-          "size": 37606,
+          "sha256": "fed173c9e934c36e89c1b3a44180221d48671576f8653b6a0aa54aeb8a15c1f3",
+          "size": 37893,
           "role": "support"
         },
         {
@@ -757,8 +757,8 @@
         },
         {
           "path": "resolve_bridge/bridge.py",
-          "sha256": "0b850b749ef68b6fb203f3b35317d5d0e03c531541b9ddb223669125e3f7edbe",
-          "size": 14332,
+          "sha256": "7f449b6737c7d29269435f334e4686bf499e7275dd1fa1c1b6e9944db516a01a",
+          "size": 17776,
           "role": "support"
         },
         {
